@@ -1,26 +1,159 @@
 @import "tailwindcss";
-
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+@theme {
+  --color-background: hsl(var(--background));
+  --color-foreground: hsl(var(--foreground));
+  --color-card: hsl(var(--card));
+  --color-card-foreground: hsl(var(--card-foreground));
+  --color-primary: hsl(var(--primary));
+  --color-primary-foreground: hsl(var(--primary-foreground));
+  --color-accent: hsl(var(--accent));
+  --color-accent-foreground: hsl(var(--accent-foreground));
+  --color-border: hsl(var(--border));
+  --color-muted: hsl(var(--muted));
+  --color-muted-foreground: hsl(var(--muted-foreground));
+  --color-success: hsl(var(--success));
+  --color-danger: hsl(var(--danger));
+  
+  --font-serif: var(--font-fraunces);
+  --font-sans: var(--font-inter);
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
+@layer base {
   :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+    /* Stripe/Notion Inspired Light Theme */
+    --background: 210 20% 98%;    /* Clean Slate White */
+    --foreground: 224 71% 4%;     /* Deepest Navy */
+    --card: 0 0% 100%;           
+    --card-foreground: 224 71% 4%;
+    --primary: 250 84% 54%;      /* Stripe-style Indigo */
+    --primary-foreground: 0 0% 100%;
+    --accent: 199 89% 48%;       /* Electric Blue */
+    --accent-foreground: 0 0% 100%;
+    --border: 220 13% 91%;
+    --muted: 220 14.3% 95.9%;
+    --muted-foreground: 220 8.9% 46.1%;
+    --success: 160 84% 39%;
+    --danger: 0 84% 60%;
+  }
+
+  .dark {
+    /* Notion-style Deep Dark Theme */
+    --background: 220 10% 4%;     /* Deepest Charcoal */
+    --foreground: 0 0% 98%;
+    --card: 220 10% 6%;           
+    --card-foreground: 0 0% 98%;
+    --primary: 250 84% 64%;      
+    --primary-foreground: 220 10% 4%;
+    --accent: 199 89% 58%;       
+    --accent-foreground: 220 10% 4%;
+    --border: 220 10% 12%;
+    --muted: 220 10% 10%;
+    --muted-foreground: 220 10% 60%;
+    --success: 160 60% 55%;
+    --danger: 0 70% 60%;
+  }
+
+  body {
+    background-color: hsl(var(--background));
+    color: hsl(var(--foreground));
+    @apply antialiased font-sans selection:bg-primary/10;
+    font-feature-settings: "cv02", "cv05", "cv11", "ss01"; /* Enhanced Inter rendering */
+    transition: background-color 0.4s ease;
+  }
+
+  h1, h2, h3, h4, .font-serif {
+    font-family: var(--font-fraunces), serif;
+    font-weight: 700;
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+@layer components {
+  /* Stripe-level Depth & Structured Cards */
+  .human-card {
+    @apply relative overflow-hidden rounded-2xl border bg-card transition-all duration-500;
+    border-color: hsl(var(--border));
+    box-shadow: 
+      0 1px 3px rgba(0, 0, 0, 0.05),
+      0 1px 2px rgba(0, 0, 0, 0.03);
+  }
+
+  .dark .human-card {
+    border-color: hsla(0, 0%, 100%, 0.06);
+    box-shadow: 
+      0 4px 12px -2px rgba(0, 0, 0, 0.3),
+      0 0 1px 1px hsla(0, 0%, 100%, 0.02) inset;
+  }
+
+  .human-card:hover {
+    @apply -translate-y-1;
+    box-shadow: 
+      0 20px 25px -5px rgba(0, 0, 0, 0.1),
+      0 10px 10px -5px rgba(0, 0, 0, 0.04);
+  }
+
+  .dark .human-card:hover {
+    box-shadow: 
+      0 25px 50px -12px rgba(0, 0, 0, 0.5),
+      0 0 1px 1px hsla(0, 0%, 100%, 0.05) inset;
+  }
+
+  /* Deliberate Asymmetry (Not 'wonky', just structured) */
+  .asymmetric-offset {
+    @apply relative lg:left-8 lg:-top-4;
+  }
+
+  .asymmetric-offset-reverse {
+    @apply relative lg:-left-6 lg:top-6;
+  }
+
+  .section-label {
+    @apply text-[11px] font-bold uppercase tracking-[0.2em] text-muted-foreground mb-4 block;
+    font-family: var(--font-inter), sans-serif;
+  }
+
+  .hero-headline {
+    @apply text-6xl md:text-8xl font-serif font-bold tracking-tight leading-[1.05] text-foreground;
+  }
+
+  .btn-human {
+    @apply flex items-center justify-center gap-2 px-6 py-3 rounded-lg font-semibold text-sm transition-all duration-300;
+  }
+
+  .btn-human-primary {
+    @apply bg-primary text-primary-foreground shadow-sm hover:shadow-md hover:bg-primary/90 active:scale-[0.98];
+  }
+
+  .btn-human-outline {
+    @apply border border-border bg-card hover:bg-muted active:scale-[0.98] shadow-sm;
+  }
+
+  .human-divider {
+    @apply h-px w-full bg-border my-12;
+  }
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 5px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: hsla(var(--foreground), 0.1);
+  border-radius: 10px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: hsla(var(--foreground), 0.2);
+}
+
+/* Page Transitions */
+.page-enter {
+  opacity: 0;
+  transform: translateY(10px);
+}
+.page-enter-active {
+  opacity: 1;
+  transform: translateY(0);
+  transition: opacity 0.5s, transform 0.5s;
 }
